@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "timestamp": "2026-03-30T16:49:34Z",
+  "system": {
+    "os": "linux",
+    "arch": "x86_64"
+  },
+  "tiers": [
+    {
+      "name": "light",
+      "metric_count": 10,
+      "thread_count": 2,      "counter_ops_sec": 185987861,
+      "gauge_ops_sec": 231583872,
+      "histogram_ops_sec": 65800642,
+      "timer_ops_sec": 74609800,
+      "registration_ns": 2017.1,
+      "snapshot_ms": 0.0,
+      "parallel_snapshot_ms": 0.0,
+      "prometheus_ms": 0.1,
+      "mixed_ops_sec": 82059631
+    },
+    {
+      "name": "moderate",
+      "metric_count": 50,
+      "thread_count": 4,      "counter_ops_sec": 152361439,
+      "gauge_ops_sec": 194168687,
+      "histogram_ops_sec": 29534145,
+      "timer_ops_sec": 45742862,
+      "registration_ns": 1348.1,
+      "snapshot_ms": 0.0,
+      "parallel_snapshot_ms": 0.0,
+      "prometheus_ms": 0.2,
+      "mixed_ops_sec": 53906245
+    },
+    {
+      "name": "heavy",
+      "metric_count": 200,
+      "thread_count": 8,      "counter_ops_sec": 145998978,
+      "gauge_ops_sec": 137607559,
+      "histogram_ops_sec": 15103617,
+      "timer_ops_sec": 40087177,
+      "registration_ns": 576.3,
+      "snapshot_ms": 0.1,
+      "parallel_snapshot_ms": 0.1,
+      "prometheus_ms": 1.3,
+      "mixed_ops_sec": 54835914
+    },
+    {
+      "name": "extreme",
+      "metric_count": 500,
+      "thread_count": 16,      "counter_ops_sec": 156109786,
+      "gauge_ops_sec": 126605742,
+      "histogram_ops_sec": 26948251,
+      "timer_ops_sec": 17586831,
+      "registration_ns": 559.5,
+      "snapshot_ms": 0.3,
+      "parallel_snapshot_ms": 0.2,
+      "prometheus_ms": 2.4,
+      "mixed_ops_sec": 48507993
+    }
+  ]
+}
