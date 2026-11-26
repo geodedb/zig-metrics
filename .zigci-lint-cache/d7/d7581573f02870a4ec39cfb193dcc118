@@ -1,0 +1,7 @@
+148:71:3:ZL003.no_empty_catch:empty catch block suppresses errors
+184:15:2:ZL204.no_dupe_import:duplicate import of 'compat.zig' (first at line 12)
+185:15:2:ZL204.no_dupe_import:duplicate import of 'compat.zig' (first at line 12)
+157:101:2:ZL300.max_line_length:line exceeds 100 characters (109)
+172:9:1:ZL009.var_should_be_const:variable 't' is never reassigned; consider using 'const'
+135:19:1:ZL010.magic_number:magic number 500_000_000; consider using a named constant
+148:51:1:ZL010.magic_number:magic number 1_000_000; consider using a named constant

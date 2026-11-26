@@ -1,0 +1,17 @@
+121:51:2:ZL303.max_nesting:nesting depth exceeds 4 (5)
+115:9:1:ZL009.var_should_be_const:variable 'threads' is never reassigned; consider using 'const'
+143:9:1:ZL009.var_should_be_const:variable 'g' is never reassigned; consider using 'const'
+148:9:1:ZL009.var_should_be_const:variable 'threads' is never reassigned; consider using 'const'
+78:11:1:ZL010.magic_number:magic number 42; consider using a named constant
+79:42:1:ZL010.magic_number:magic number 42; consider using a named constant
+80:12:1:ZL010.magic_number:magic number 10; consider using a named constant
+81:43:1:ZL010.magic_number:magic number 10; consider using a named constant
+98:11:1:ZL010.magic_number:magic number 30; consider using a named constant
+99:42:1:ZL010.magic_number:magic number 70; consider using a named constant
+100:12:1:ZL010.magic_number:magic number 20; consider using a named constant
+101:42:1:ZL010.magic_number:magic number 50; consider using a named constant
+167:42:1:ZL010.magic_number:magic number 20_000; consider using a named constant
+119:19:1:ZL603.missing_defer_cleanup:resource 'std.Thread.spawn(' may not be properly cleaned up; consider using defer
+128:19:1:ZL603.missing_defer_cleanup:resource 'std.Thread.spawn(' may not be properly cleaned up; consider using defer
+150:19:1:ZL603.missing_defer_cleanup:resource 'std.Thread.spawn(' may not be properly cleaned up; consider using defer
+157:19:1:ZL603.missing_defer_cleanup:resource 'std.Thread.spawn(' may not be properly cleaned up; consider using defer

@@ -1,0 +1,26 @@
+144:101:2:ZL300.max_line_length:line exceeds 100 characters (124)
+153:101:2:ZL300.max_line_length:line exceeds 100 characters (135)
+167:1:2:ZL302.max_params:function has too many parameters (7 > 6)
+92:9:1:ZL009.var_should_be_const:variable 'bucket_total' is never reassigned; consider using 'const'
+93:9:1:ZL009.var_should_be_const:variable 'hist_iter_count' is never reassigned; consider using 'const'
+97:9:1:ZL009.var_should_be_const:variable 'timer_iter_count' is never reassigned; consider using 'const'
+111:9:1:ZL009.var_should_be_const:variable 'idx' is never reassigned; consider using 'const'
+115:9:1:ZL009.var_should_be_const:variable 'counter_iter' is never reassigned; consider using 'const'
+128:9:1:ZL009.var_should_be_const:variable 'gauge_iter' is never reassigned; consider using 'const'
+141:9:1:ZL009.var_should_be_const:variable 'hist_iter' is never reassigned; consider using 'const'
+150:9:1:ZL009.var_should_be_const:variable 'timer_iter' is never reassigned; consider using 'const'
+218:9:1:ZL009.var_should_be_const:variable 'c' is never reassigned; consider using 'const'
+243:9:1:ZL009.var_should_be_const:variable 'g' is never reassigned; consider using 'const'
+267:9:1:ZL009.var_should_be_const:variable 'h' is never reassigned; consider using 'const'
+298:9:1:ZL009.var_should_be_const:variable 't' is never reassigned; consider using 'const'
+322:9:1:ZL009.var_should_be_const:variable 'counters' is never reassigned; consider using 'const'
+324:9:1:ZL009.var_should_be_const:variable 'gauges' is never reassigned; consider using 'const'
+326:9:1:ZL009.var_should_be_const:variable 'histograms' is never reassigned; consider using 'const'
+328:9:1:ZL009.var_should_be_const:variable 'timers' is never reassigned; consider using 'const'
+331:9:1:ZL009.var_should_be_const:variable 'snap' is never reassigned; consider using 'const'
+219:11:1:ZL010.magic_number:magic number 42; consider using a named constant
+238:42:1:ZL010.magic_number:magic number 42; consider using a named constant
+244:12:1:ZL010.magic_number:magic number 5; consider using a named constant
+261:43:1:ZL010.magic_number:magic number 5; consider using a named constant
+289:44:1:ZL010.magic_number:magic number 3; consider using a named constant
+57:5:1:ZL011.missing_doc_comment:public declaration 'deinit' is missing documentation

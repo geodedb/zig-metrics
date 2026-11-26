@@ -1,0 +1,10 @@
+111:41:2:ZL303.max_nesting:nesting depth exceeds 4 (5)
+103:9:1:ZL009.var_should_be_const:variable 'c' is never reassigned; consider using 'const'
+107:9:1:ZL009.var_should_be_const:variable 'threads' is never reassigned; consider using 'const'
+76:11:1:ZL010.magic_number:magic number 10; consider using a named constant
+77:42:1:ZL010.magic_number:magic number 10; consider using a named constant
+78:11:1:ZL010.magic_number:magic number 5; consider using a named constant
+79:42:1:ZL010.magic_number:magic number 15; consider using a named constant
+84:11:1:ZL010.magic_number:magic number 42; consider using a named constant
+86:42:1:ZL010.magic_number:magic number 42; consider using a named constant
+109:19:1:ZL603.missing_defer_cleanup:resource 'std.Thread.spawn(' may not be properly cleaned up; consider using defer

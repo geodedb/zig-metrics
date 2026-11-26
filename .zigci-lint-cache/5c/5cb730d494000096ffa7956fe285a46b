@@ -1,0 +1,5 @@
+32:10:1:ZL201.type_pascalcase:type 'method_string' should use PascalCase
+37:10:1:ZL201.type_pascalcase:type 'url_string' should use PascalCase
+25:27:2:ZL204.no_dupe_import:duplicate import of 'build_options' (first at line 15)
+31:9:1:ZL009.var_should_be_const:variable 'span' is never reassigned; consider using 'const'
+43:47:1:ZL010.magic_number:magic number 200; consider using a named constant

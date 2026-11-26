@@ -1,0 +1,64 @@
+499:15:1:ZL201.type_pascalcase:type 'gauge_run' should use PascalCase
+517:15:1:ZL201.type_pascalcase:type 'hist_run' should use PascalCase
+524:15:1:ZL201.type_pascalcase:type 'timer_run' should use PascalCase
+474:15:1:ZL203.const_snakecase:constant 'MAX_STACK_TASKS' should use snake_case (or PascalCase for types)
+165:101:2:ZL300.max_line_length:line exceeds 100 characters (106)
+410:101:2:ZL300.max_line_length:line exceeds 100 characters (112)
+412:101:2:ZL300.max_line_length:line exceeds 100 characters (108)
+414:101:2:ZL300.max_line_length:line exceeds 100 characters (108)
+420:101:2:ZL300.max_line_length:line exceeds 100 characters (110)
+431:101:2:ZL300.max_line_length:line exceeds 100 characters (107)
+433:101:2:ZL300.max_line_length:line exceeds 100 characters (110)
+459:101:2:ZL300.max_line_length:line exceeds 100 characters (126)
+908:101:2:ZL300.max_line_length:line exceeds 100 characters (107)
+935:101:2:ZL300.max_line_length:line exceeds 100 characters (103)
+386:9:2:ZL301.max_function_lines:function exceeds 80 lines (233)
+655:5:2:ZL302.max_params:function has too many parameters (13 > 6)
+700:5:2:ZL302.max_params:function has too many parameters (7 > 6)
+506:35:2:ZL303.max_nesting:nesting depth exceeds 4 (6)
+120:13:1:ZL009.var_should_be_const:variable 'counter_iter' is never reassigned; consider using 'const'
+129:13:1:ZL009.var_should_be_const:variable 'gauge_iter' is never reassigned; consider using 'const'
+138:13:1:ZL009.var_should_be_const:variable 'hist_iter' is never reassigned; consider using 'const'
+148:13:1:ZL009.var_should_be_const:variable 'timer_iter' is never reassigned; consider using 'const'
+397:13:1:ZL009.var_should_be_const:variable 'hist_bucket_total' is never reassigned; consider using 'const'
+398:13:1:ZL009.var_should_be_const:variable 'hist_iter_pre' is never reassigned; consider using 'const'
+402:13:1:ZL009.var_should_be_const:variable 'timer_bucket_total' is never reassigned; consider using 'const'
+403:13:1:ZL009.var_should_be_const:variable 'timer_iter_pre' is never reassigned; consider using 'const'
+437:17:1:ZL009.var_should_be_const:variable 'i' is never reassigned; consider using 'const'
+444:17:1:ZL009.var_should_be_const:variable 'i' is never reassigned; consider using 'const'
+475:13:1:ZL009.var_should_be_const:variable 'tasks_stack' is never reassigned; consider using 'const'
+476:13:1:ZL009.var_should_be_const:variable 'hist_ctx_stack' is never reassigned; consider using 'const'
+477:13:1:ZL009.var_should_be_const:variable 'timer_ctx_stack' is never reassigned; consider using 'const'
+497:13:1:ZL009.var_should_be_const:variable 'gauge_ctx' is never reassigned; consider using 'const'
+503:21:1:ZL009.var_should_be_const:variable 'idx' is never reassigned; consider using 'const'
+531:13:1:ZL009.var_should_be_const:variable 'task_idx' is never reassigned; consider using 'const'
+573:13:1:ZL009.var_should_be_const:variable 'wg' is never reassigned; consider using 'const'
+588:17:1:ZL009.var_should_be_const:variable 'iter' is never reassigned; consider using 'const'
+589:17:1:ZL009.var_should_be_const:variable 'idx' is never reassigned; consider using 'const'
+671:13:1:ZL009.var_should_be_const:variable 'bucket_off' is never reassigned; consider using 'const'
+672:13:1:ZL009.var_should_be_const:variable 'shard' is never reassigned; consider using 'const'
+677:17:1:ZL009.var_should_be_const:variable 'shard_buckets' is never reassigned; consider using 'const'
+708:13:1:ZL009.var_should_be_const:variable 'offset' is never reassigned; consider using 'const'
+830:9:1:ZL009.var_should_be_const:variable 'snap' is never reassigned; consider using 'const'
+941:9:1:ZL009.var_should_be_const:variable 'reg' is never reassigned; consider using 'const'
+761:11:1:ZL010.magic_number:magic number 9; consider using a named constant
+762:42:1:ZL010.magic_number:magic number 10; consider using a named constant
+771:11:1:ZL010.magic_number:magic number 42; consider using a named constant
+772:42:1:ZL010.magic_number:magic number 42; consider using a named constant
+808:11:1:ZL010.magic_number:magic number 7; consider using a named constant
+811:42:1:ZL010.magic_number:magic number 7; consider using a named constant
+828:11:1:ZL010.magic_number:magic number 42; consider using a named constant
+839:42:1:ZL010.magic_number:magic number 42; consider using a named constant
+852:44:1:ZL010.magic_number:magic number 4; consider using a named constant
+923:44:1:ZL010.magic_number:magic number 4; consider using a named constant
+927:81:1:ZL010.magic_number:magic number 3; consider using a named constant
+937:44:1:ZL010.magic_number:magic number 3; consider using a named constant
+30:5:1:ZL011.missing_doc_comment:public declaration 'lock' is missing documentation
+33:5:1:ZL011.missing_doc_comment:public declaration 'unlock' is missing documentation
+36:5:1:ZL011.missing_doc_comment:public declaration 'lockShared' is missing documentation
+39:5:1:ZL011.missing_doc_comment:public declaration 'unlockShared' is missing documentation
+895:88:2:ZL500.os_specific_code:Windows-specific code 'C:\' may cause portability issues; consider adding OS detection guards
+895:89:2:ZL500.os_specific_code:Windows-specific code ':\' may cause portability issues; consider adding OS detection guards
+698:33:1:ZL501.hardcoded_path_separator:hardcoded path may not work across operating systems; consider using std.fs.path
+895:82:1:ZL501.hardcoded_path_separator:hardcoded path may not work across operating systems; consider using std.fs.path
+88:20:1:ZL605.large_struct_copy:struct 'Registry' has 68 fields; consider passing by pointer to avoid copies

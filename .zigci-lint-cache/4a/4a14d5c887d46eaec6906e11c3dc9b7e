@@ -1,0 +1,5 @@
+47:10:1:ZL201.type_pascalcase:type 'method_string' should use PascalCase
+52:10:1:ZL201.type_pascalcase:type 'url_string' should use PascalCase
+34:9:1:ZL009.var_should_be_const:variable 'recorder' is never reassigned; consider using 'const'
+36:9:1:ZL009.var_should_be_const:variable 'tp' is never reassigned; consider using 'const'
+58:47:1:ZL010.magic_number:magic number 200; consider using a named constant
