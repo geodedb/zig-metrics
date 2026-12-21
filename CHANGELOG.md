@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-21
+
+### Changed
+
+- Align thread-pool v0.2.12 for Geode (SONNY-6477).
+
 ## [0.1.10] - 2026-11-15
 
 ### Changed
