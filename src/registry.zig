@@ -377,8 +377,9 @@ pub const Registry = struct {
     /// `error.ShutdownInProgress`, `error.QueueFull`, `error.Timeout`,
     /// `error.TaskPoolExhausted`, `error.BuildOptionMismatch`), or
     /// `error.SnapshotIncomplete` when the pool accepted only part of
-    /// the capture batch under `.return_error` backpressure (S-018) --
-    /// the unsubmitted shards never ran, so the snapshot would contain
+    /// the capture batch under `.return_error` backpressure (S-018) or
+    /// was cancelled before it ran all of it --
+    /// the other shards never ran, so the snapshot would contain
     /// uninitialized entries. The error set is inferred from the
     /// implementation so callers see the actual failure rather than a
     /// coerced `OutOfMemory` — a shutting-down pool looks nothing like
@@ -511,6 +512,7 @@ pub const Registry = struct {
                     };
                     idx += 1;
                 }
+                c.done = true;
             }
         }.run;
 
@@ -518,6 +520,7 @@ pub const Registry = struct {
             fn run(ctx: *anyopaque, _: *tp.TaskContext) void {
                 const c: *HistCtx = @ptrCast(@alignCast(ctx));
                 captureMetricSlice(HistEntry, c.entries, c.out, c.counts, c.bounds, .histogram);
+                c.done = true;
             }
         }.run;
 
@@ -525,6 +528,7 @@ pub const Registry = struct {
             fn run(ctx: *anyopaque, _: *tp.TaskContext) void {
                 const c: *TimerCtx = @ptrCast(@alignCast(ctx));
                 captureMetricSlice(TimerEntry, c.entries, c.out, c.counts, c.bounds, .timer);
+                c.done = true;
             }
         }.run;
 
@@ -570,7 +574,8 @@ pub const Registry = struct {
         // Fan-out gauges, histogram-shards, timer-shards to the thread
         // pool. `wg` ensures the worker captures complete before we
         // return the snapshot.
-        var wg = pool.waitGroup();
+        // Not `pool.waitGroup()`, which asserts that the pool still runs.
+        var wg: tp.WaitGroup = .{};
         // Propagate the real thread-pool error (ShutdownInProgress,
         // QueueFull, etc.) instead of masking it as OutOfMemory. See the
         // parallelSnapshot doc comment for the full inferred error set.
@@ -578,7 +583,7 @@ pub const Registry = struct {
         // S-018: if submitBatch fails partway, tasks submitted before the
         // failure are already running and writing into our buffers -- we
         // must drain them before errdefer frees that memory.
-        const submit_result = pool.submitBatch(tasks, .{ .wait_group = &wg }) catch |err| {
+        _ = pool.submitBatch(tasks, .{ .wait_group = &wg }) catch |err| {
             wg.wait();
             return err;
         };
@@ -603,10 +608,12 @@ pub const Registry = struct {
 
         // S-018: under .return_error backpressure or pool shutdown mid-batch
         // submitBatch can accept only part of the batch without raising an
-        // error. Unsubmitted shards never ran, so their output slots are
-        // uninitialized — returning them would hand the caller wild
-        // name/help pointers.
-        if (submit_result.submitted != total_tasks) return error.SnapshotIncomplete;
+        // error, and a cancelled pool completes `wg` for waiting tasks without
+        // running them. Shards that never ran have uninitialized output slots
+        // — returning them would hand the caller wild name/help pointers.
+        if (!gauge_ctx.done) return error.SnapshotIncomplete;
+        for (hist_ctxs) |c| if (!c.done) return error.SnapshotIncomplete;
+        for (timer_ctxs) |c| if (!c.done) return error.SnapshotIncomplete;
 
         return .{
             .entries = entries,
@@ -631,6 +638,7 @@ pub const Registry = struct {
     const GaugeCtx = struct {
         gauges: *std.StringHashMap(*Gauge),
         out: []snapshot_mod.MetricSnapshot,
+        done: bool = false,
     };
 
     /// Task context for one histogram-capture shard in
@@ -640,6 +648,7 @@ pub const Registry = struct {
         out: []snapshot_mod.MetricSnapshot,
         counts: []u64,
         bounds: []f64,
+        done: bool = false,
     };
 
     /// Task context for one timer-capture shard in `parallelSnapshot`.
@@ -648,6 +657,7 @@ pub const Registry = struct {
         out: []snapshot_mod.MetricSnapshot,
         counts: []u64,
         bounds: []f64,
+        done: bool = false,
     };
 
     /// Build shard contexts + tasks for one metric family (histograms or
@@ -943,4 +953,47 @@ test "Registry: default has no cardinality cap" {
     _ = try reg.counter("c1", "help");
     _ = try reg.counter("c2", "help");
     try std.testing.expectEqual(@as(usize, 2), reg.metricCount());
+}
+
+/// Keeps the only worker of a test pool busy until the snapshot under test was
+/// cancelled.
+const Gate = struct {
+    pool: *tp.ThreadPool,
+    entered: std.atomic.Value(bool) = .init(false),
+
+    fn hold(ctx_ptr: *anyopaque, _: *tp.TaskContext) void {
+        const self: *Gate = @ptrCast(@alignCast(ctx_ptr));
+        self.entered.store(true, .release);
+        while (self.pool.statsSnapshot().cancelled == 0) std.Thread.yield() catch {};
+    }
+
+    fn cancel(self: *Gate) void {
+        while (self.pool.statsSnapshot().submitted < 2) std.Thread.yield() catch {};
+        self.pool.shutdown(.cancel_pending, null) catch {};
+    }
+};
+
+test "Registry: parallelSnapshot fails when the pool is cancelled or shut down" {
+    var reg = Registry.initWithOptions(std.testing.allocator, .{ .snapshot_chunk_size = 1 });
+    defer reg.deinit();
+    _ = try reg.gauge("g", "help");
+    _ = try reg.histogram("h1", "help", &.{1.0});
+    _ = try reg.histogram("h2", "help", &.{1.0});
+    _ = try reg.timer("t", "help", &.{1.0});
+
+    var pool = try tp.ThreadPool.init(std.testing.allocator, .{ .min_threads = 1, .max_threads = 1 });
+    defer pool.deinit();
+    var gate: Gate = .{ .pool = &pool };
+    _ = try pool.submit(Gate.hold, &gate, .{});
+    while (!gate.entered.load(.acquire)) std.Thread.yield() catch {};
+    {
+        const canceller = try std.Thread.spawn(.{}, Gate.cancel, .{&gate});
+        defer canceller.join();
+        if (reg.parallelSnapshot(&pool)) |snap| {
+            var unusable = snap;
+            unusable.deinit();
+            return error.TestUnexpectedResult;
+        } else |err| try std.testing.expectEqual(error.SnapshotIncomplete, err);
+    }
+    try std.testing.expectError(error.ShutdownInProgress, reg.parallelSnapshot(&pool));
 }

@@ -159,7 +159,7 @@ defer snap.deinit();
 | Error | Meaning |
 |---|---|
 | `OutOfMemory` | Allocation failed in the pre-allocation phase |
-| `error.SnapshotIncomplete` | Pool accepted only part of the batch (S-018) — unsubmitted shards never ran; their output slots would be uninitialized |
+| `error.SnapshotIncomplete` | Pool accepted only part of the batch (S-018) or was cancelled before it ran all of it — the other shards never ran; their output slots would be uninitialized |
 | Thread-pool errors | `ShutdownInProgress`, `QueueFull`, `Timeout`, `TaskPoolExhausted`, `BuildOptionMismatch` from `tp.ThreadPool.submitBatch` |
 
 When `error.SnapshotIncomplete` is returned the partially submitted shards
