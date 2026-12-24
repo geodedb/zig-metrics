@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `parallelSnapshot` returned uninitialized entries when the thread pool was
+  cancelled before it had run all shards; it now returns
+  `error.SnapshotIncomplete`, and `error.ShutdownInProgress` instead of an
+  assertion failure for a pool that is shut down (SONNY-8480).
+
 ## [0.1.11] - 2026-12-21
 
 ### Changed
